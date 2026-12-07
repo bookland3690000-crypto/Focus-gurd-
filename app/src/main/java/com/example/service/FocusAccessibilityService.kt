@@ -79,7 +79,7 @@ class FocusAccessibilityService : AccessibilityService() {
         if (!isSupportedBrowser && !isYouTubeApp) return
 
         val now = System.currentTimeMillis()
-        if (now - lastCheckMs < 250L) return
+        if (now - lastCheckMs < 120L) return
         lastCheckMs = now
 
         val root = rootInActiveWindow ?: return
@@ -162,8 +162,13 @@ class FocusAccessibilityService : AccessibilityService() {
 
     private fun inspectYouTubeAppWindow(root: AccessibilityNodeInfo, now: Long) {
         // 1. Direct view-ID lookup for video title, channel name, or submitted search query
-        var titleText = findFirstTextByViewIds(root, YOUTUBE_APP_TITLE_IDS).orEmpty()
-        var channelText = findFirstTextByViewIds(root, YOUTUBE_APP_CHANNEL_IDS).orEmpty()
+        var titleText = findFirstTextByViewIds(root, YOUTUBE_APP_TITLE_IDS)
+            ?: findTextByViewIdFragments(
+                root,
+                listOf("video_title", "watch_title", "player_video_title", "slim_video_information_title", "reel_main_title", "reel_player_title")
+            ).orEmpty()
+        var channelText = findFirstTextByViewIds(root, YOUTUBE_APP_CHANNEL_IDS)
+            ?: findTextByViewIdFragments(root, listOf("channel_name", "owner_name", "reel_channel_name")).orEmpty()
 
         // 2. Check submitted YouTube app search bar when not actively typing
         val searchQuery = findUnfocusedTextByViewIds(root, YOUTUBE_APP_SEARCH_IDS).orEmpty()
@@ -405,6 +410,33 @@ class FocusAccessibilityService : AccessibilityService() {
             visited++
             val cls = node.className?.toString().orEmpty()
             if (cls == "android.webkit.WebView") return node
+            for (i in 0 until node.childCount) {
+                node.getChild(i)?.let { queue.add(it) }
+            }
+        }
+        return null
+    }
+
+    /**
+     * YouTube changes internal resource IDs between app releases. Search the active
+     * accessibility tree for stable ID fragments as a fallback to the version-specific IDs.
+     */
+    private fun findTextByViewIdFragments(
+        root: AccessibilityNodeInfo,
+        fragments: List<String>
+    ): String? {
+        val queue = ArrayDeque<AccessibilityNodeInfo>()
+        queue.add(root)
+        var visited = 0
+        while (queue.isNotEmpty() && visited < 450) {
+            val node = queue.removeFirst()
+            visited++
+            val viewId = node.viewIdResourceName.orEmpty().lowercase()
+            if (fragments.any { viewId.contains(it) }) {
+                val value = node.text?.toString()?.trim()?.takeIf(String::isNotBlank)
+                    ?: node.contentDescription?.toString()?.trim()?.takeIf(String::isNotBlank)
+                if (value != null && !isYouTubeUiChrome(value)) return value
+            }
             for (i in 0 until node.childCount) {
                 node.getChild(i)?.let { queue.add(it) }
             }
