@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Focus Guard Extension Settings</title>
+  <style>
+    body {
+      max-width: 640px;
+      margin: 32px auto;
+      padding: 0 20px;
+      background: #0b0e14;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .panel {
+      background: #131924;
+      border: 1px solid #253047;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 6px; margin-top: 12px; }
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #253047;
+      background: #1a2232;
+      color: #f8fafc;
+      font-family: ui-monospace, monospace;
+    }
+    button {
+      margin-top: 14px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #3b82f6;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .msg { margin-top: 10px; font-size: 13px; color: #22c55e; }
+  </style>
+</head>
+<body>
+  <h1>Focus Guard — Chrome Sync Setup</h1>
+  <div class="panel">
+    <h2>1. Live Bridge Connection</h2>
+    <p>Connect directly to the Focus Guard Android app via localhost bridge (or <code>adb forward tcp:48321 tcp:48321</code>).</p>
+    <label for="bridge-url">Bridge URL</label>
+    <input id="bridge-url" type="text" value="http://127.0.0.1:48321" />
+    <label for="pairing-token">Pairing Token (from Focus Guard Android -> Blocker -> Sync & Test)</label>
+    <input id="pairing-token" type="text" placeholder="Enter 12-character pairing token" />
+    <button id="save-conn-btn">Save & Sync Now</button>
+    <div id="conn-msg" class="msg"></div>
+  </div>
+
+  <div class="panel">
+    <h2>2. Import Sync Bundle JSON</h2>
+    <p>Or paste/load the <code>focus-guard-sync.json</code> bundle exported from the Android app.</p>
+    <label for="json-file">Upload focus-guard-sync.json</label>
+    <input id="json-file" type="file" accept=".json,application/json" />
+    <label for="json-input">Or paste Sync JSON</label>
+    <textarea id="json-input" rows="8" placeholder='{"schemaVersion": 1, ...}'></textarea>
+    <button id="import-json-btn">Import Rules & Timer State</button>
+    <div id="import-msg" class="msg"></div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Focus Guard</title>
+  <style>
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+      background: #0b0e14;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .title { font-weight: 800; font-size: 16px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: #1a2232; color: #94a3b8;
+    }
+    .pill.active { background: rgba(34, 197, 94, 0.18); color: #22c55e; }
+    .card {
+      background: #131924; border: 1px solid #253047; border-radius: 14px;
+      padding: 14px; margin-bottom: 12px; text-align: center;
+    }
+    .clock { font-family: ui-monospace, monospace; font-size: 32px; font-weight: 700; color: #3b82f6; }
+    .meta { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    button {
+      width: 100%; padding: 10px; border-radius: 10px; border: none; font-weight: 600;
+      cursor: pointer; margin-bottom: 8px;
+    }
+    .primary { background: #3b82f6; color: #fff; }
+    .secondary { background: #1a2232; color: #f8fafc; border: 1px solid #253047; }
+    .status { font-size: 11px; color: #94a3b8; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="title">FOCUS GUARD</span>
+    <span id="protection-pill" class="pill">STANDBY</span>
+  </div>
+  <div class="card">
+    <div id="clock" class="clock">--:--</div>
+    <div id="session-label" class="meta">Not synced yet</div>
+  </div>
+  <button id="sync-btn" class="primary">Sync With Android App</button>
+  <button id="options-btn" class="secondary">Configure Token / Import JSON</button>
+  <div id="status-msg" class="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

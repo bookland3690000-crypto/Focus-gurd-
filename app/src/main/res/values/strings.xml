@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Focus Guard</string>
+    <string name="app_tagline">Protect Your Focus. Own Your Time.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_blocker">Blocker</string>
+    <string name="nav_statistics">Statistics</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_start">START</string>
+    <string name="action_pause">PAUSE</string>
+    <string name="action_resume">RESUME</string>
+    <string name="action_stop">STOP</string>
+    <string name="action_skip_break">SKIP BREAK</string>
+    <string name="action_return_to_study">RETURN TO STUDY</string>
+    <string name="blocker_stay_focused">STAY FOCUSED.</string>
+    <string name="blocker_this_is_distraction">This is a distraction.</string>
+    <string name="blocker_session_running">Your focus session is still running.</string>
+    <string name="notification_channel_timer_name">Focus Timer</string>
+    <string name="notification_channel_timer_desc">Ongoing Pomodoro session countdown and protection status</string>
+    <string name="notification_channel_alerts_name">Session Alerts</string>
+    <string name="notification_channel_alerts_desc">Sound and alerts when a focus or break session completes</string>
+    <string name="accessibility_service_description">Opt-in distraction shield: checks supported browser address bars and visible YouTube page titles only while a Focus Guard Pomodoro session is active. Never stores or uploads browsing history.</string>
+</resources>

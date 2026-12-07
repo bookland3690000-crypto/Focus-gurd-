@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stay Focused — Focus Guard</title>
+  <link rel="stylesheet" href="blocked.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="badge" id="category-badge">FOCUS GUARD</div>
+    <h1>STAY FOCUSED.</h1>
+    <p class="subtitle">This is a distraction. Your focus session is still running.</p>
+
+    <div class="timer-box">
+      <span class="timer-label">TIME REMAINING</span>
+      <span class="timer-value" id="time-remaining">--:--</span>
+    </div>
+
+    <div class="reason-box">
+      <p id="reason-text">Blocked by Focus Guard distraction rules.</p>
+      <small id="target-text"></small>
+    </div>
+
+    <p class="quote" id="motivational-quote">"Discipline beats motivation."</p>
+
+    <button id="return-btn" class="primary-btn">RETURN TO STUDY</button>
+  </main>
+  <script src="blocked.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Focus Guard",
+  "description": "Smart Pomodoro timer and intelligent distraction blocking app with selective YouTube filtering and Chrome extension sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
